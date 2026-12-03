@@ -1,7 +1,7 @@
 FROM node:25-bookworm-slim AS node
 FROM rust:1-bookworm AS rust
 
-FROM python:3.13-slim-bookworm
+FROM python:3.15-slim-bookworm
 ARG TARGETARCH
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl zstd build-essential git libgmp10 libatomic1 && rm -rf /var/lib/apt/lists/*
 RUN set -eu; case "$TARGETARCH" in amd64) platform=linux ;; arm64) platform=linux_aarch64 ;; *) exit 1 ;; esac; \
